@@ -5,9 +5,9 @@ import { Button } from '@/components/ui/button'
 import { useContent } from '@/content'
 import { cn } from '@/lib/utils'
 
-/* Nebo se pretapa u gornju ivicu fotografije, pa visina slike (--img-h) određuje gdje gradijent postaje svijetao */
+/* Nebo (boje uzete sa vrha fotografije) se pretapa u gornju ivicu fotografije, pa visina slike (--img-h) određuje gdje gradijent postaje svijetao */
 const sky =
-  'linear-gradient(180deg, #2a7c86 0%, #3a8e97 calc((100% - var(--img-h)) * 0.45), #69bfc7 calc(100% - var(--img-h) - 4%), #9edfe3 calc(100% - var(--img-h) + 6%), #9edfe3 100%)'
+  'linear-gradient(180deg, #1d5f9e 0%, #2a7fc0 calc((100% - var(--img-h)) * 0.45), #3397d5 calc(100% - var(--img-h) - 4%), #3397d5 100%)'
 
 export function Hero() {
   const { hero } = useContent()

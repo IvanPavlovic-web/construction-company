@@ -13,7 +13,8 @@ import placeholderModel6 from '@/assets/img/placeholder-model-6.webp'
 import placeholderModel7 from '@/assets/img/placeholder-model-7.webp'
 import placeholderModel8 from '@/assets/img/placeholder-model-8.webp'
 import placeholderModel9 from '@/assets/img/placeholder-model-9.webp'
-import roofs from '@/assets/img/roofs.webp'
+// Privremena hero slika: Unsplash, autor gonzz (unsplash.com/photos/X7kXiYFt8TI)
+import heroHouse from '@/assets/img/hero-house.webp'
 import villaPool from '@/assets/img/villa-pool.webp'
 import villaWhite from '@/assets/img/villa-white.webp'
 import woodGable from '@/assets/img/wood-gable.webp'
@@ -72,7 +73,7 @@ export function useContent() {
     hero: {
       lines: t.hero.lines,
       cta: t.hero.cta,
-      image: roofs,
+      image: heroHouse,
       catalog: { label: t.hero.catalogLabel, title: t.hero.catalogTitle, image: cube, href: catalogHref },
     },
     about: { ...t.about, image: villaPool },
