@@ -25,7 +25,9 @@ export function GradualBlur({ afterId = 'top' }: { afterId?: string }) {
 
       // Koliko piksela od vrha blura još zauzima hero
       const cut = Math.min(Math.max(heroBottom - blurTop, 0), blurH)
-      el.style.clipPath = cut > 0 ? `inset(${cut}px 0 0 0)` : ''
+      // Rez ide kroz varijablu na svaki sloj posebno: clip-path na roditelju bi ga učinio
+      // "backdrop root"-om, pa slojevi ne bi imali šta da zamute i blur bi nestao
+      el.style.setProperty('--gb-cut', `${cut}px`)
       el.style.visibility = cut >= blurH ? 'hidden' : ''
 
       const left = document.documentElement.scrollHeight - vh - window.scrollY

@@ -9,19 +9,26 @@
   z-index: 40;
   height: 10vh;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.4s ease-out;
 }
 
-.gradual-blur.is-visible {
-  opacity: 1;
-}
-
+/*
+  Opacity i clip-path idu na slojeve, ne na .gradual-blur: na roditelju bi napravili
+  "backdrop root" (Chrome, Edge, Safari), pa backdrop-filter slojeva ne bi vidio stranicu.
+*/
 .gradual-blur > div,
 .gradual-blur::before,
 .gradual-blur::after {
   position: absolute;
   inset: 0;
+  clip-path: inset(var(--gb-cut, 0px) 0 0 0);
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
+}
+
+.gradual-blur.is-visible > div,
+.gradual-blur.is-visible::before,
+.gradual-blur.is-visible::after {
+  opacity: 1;
 }
 
 .gradual-blur::before {
