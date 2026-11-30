@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 
 import { shell } from '@/components/brand'
+import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { useContent } from '@/content'
 import { cn } from '@/lib/utils'
 
@@ -106,7 +107,17 @@ export function Why({ onPickModel }: { onPickModel: (model: string) => void }) {
     <section id="zasto" className="py-10 sm:py-12 lg:py-14">
       <div className={shell}>
         <p className="eyebrow text-muted-foreground">{why.eyebrow}</p>
-        <p className="statement mt-6 max-w-[34ch]">{why.text}</p>
+        <ScrollReveal
+          as="p"
+          baseOpacity={0.12}
+          baseRotation={0}
+          blurStrength={4}
+          stagger={0.05}
+          wordAnimationEnd="top 40%"
+          containerClassName="statement mt-6 max-w-[34ch]"
+        >
+          {why.text}
+        </ScrollReveal>
       </div>
 
       <div id="modeli" className={cn(shell, 'mt-12 scroll-mt-20 lg:mt-16')}>

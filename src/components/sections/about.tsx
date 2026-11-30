@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 
 import { shell } from '@/components/brand'
 import { Button } from '@/components/ui/button'
+import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { useContent } from '@/content'
 import { cn } from '@/lib/utils'
 
@@ -11,7 +12,18 @@ export function About() {
     <section id="o-nama" className="py-10 sm:py-12 lg:py-14">
       <div className={cn(shell, 'grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8')}>
         <div className="lg:col-span-7">
-          <p className="statement max-w-[24ch] sm:max-w-[30ch]">{about.text}</p>
+          {/* Riječi se otkrivaju skrolom: od ulaska paragrafa u ekran dok mu vrh ne dođe na 40% visine */}
+          <ScrollReveal
+            as="p"
+            baseOpacity={0.12}
+            baseRotation={0}
+            blurStrength={4}
+            stagger={0.05}
+            wordAnimationEnd="top 40%"
+            containerClassName="statement max-w-[24ch] sm:max-w-[30ch]"
+          >
+            {about.text}
+          </ScrollReveal>
           <Button asChild variant="soft" className="mt-8">
             <a href="#proces">
               {about.cta}

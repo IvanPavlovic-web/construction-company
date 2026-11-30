@@ -1,0 +1,9 @@
+/* Font i razmak dolaze iz klase na elementu (npr. .statement), ovdje samo ono što animacija traži */
+.scroll-reveal-text {
+  display: block;
+}
+
+.scroll-reveal-word,
+.scroll-reveal-piece {
+  display: inline-block;
+}

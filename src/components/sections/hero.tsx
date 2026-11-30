@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, Download } from 'lucide-react'
 
 import { shell } from '@/components/brand'
+import { BlurText } from '@/components/ui/blur-text'
 import { Button } from '@/components/ui/button'
 import { useContent } from '@/content'
 import { cn } from '@/lib/utils'
@@ -33,11 +34,20 @@ export function Hero() {
       />
 
       <div className={cn(shell, 'relative z-10 flex flex-1 flex-col pt-[19svh] pb-3 sm:pb-6 lg:pt-[15svh]')}>
+        {/* Riječi izranjaju iz zamućenja pri učitavanju; svaki red kreće 0.2s poslije prethodnog, sve traje ~1.1s */}
         <h1 className="display-hero text-white">
-          {hero.lines.map((line) => (
-            <span key={line} className="block">
-              {line}
-            </span>
+          {hero.lines.map((line, i) => (
+            <BlurText
+              key={line}
+              as="span"
+              text={line}
+              trigger="load"
+              startDelay={0.15 + i * 0.2}
+              delay={90}
+              stepDuration={0.4}
+              blur={12}
+              distance={30}
+            />
           ))}
         </h1>
 
