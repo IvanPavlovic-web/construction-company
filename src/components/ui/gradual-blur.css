@@ -1,7 +1,6 @@
 /*
   Progresivno zamućenje na dnu ekrana, po uzoru na studioplato.co.
-  8 slojeva, svaki duplo jače zamućen od prethodnog (0.5px do 64px), a maska svakom sloju
-  daje svoju traku, pa blur raste glatko od nule do pune jačine na samoj ivici.
+  Slojevi (blur + maska) se prave u gradual-blur.tsx; ovdje je samo raspored i fade.
 */
 .gradual-blur {
   position: fixed;
@@ -15,9 +14,7 @@
   Opacity i clip-path idu na slojeve, ne na .gradual-blur: na roditelju bi napravili
   "backdrop root" (Chrome, Edge, Safari), pa backdrop-filter slojeva ne bi vidio stranicu.
 */
-.gradual-blur > div,
-.gradual-blur::before,
-.gradual-blur::after {
+.gradual-blur > div {
   position: absolute;
   inset: 0;
   clip-path: inset(var(--gb-cut, 0px) 0 0 0);
@@ -25,66 +22,6 @@
   transition: opacity 0.4s ease-out;
 }
 
-.gradual-blur.is-visible > div,
-.gradual-blur.is-visible::before,
-.gradual-blur.is-visible::after {
+.gradual-blur.is-visible > div {
   opacity: 1;
-}
-
-.gradual-blur::before {
-  content: '';
-  z-index: 1;
-  backdrop-filter: blur(0.5px);
-  -webkit-backdrop-filter: blur(0.5px);
-  mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 12.5%, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 0) 37.5%);
-}
-
-.gradual-blur > div:nth-of-type(1) {
-  z-index: 2;
-  backdrop-filter: blur(1px);
-  -webkit-backdrop-filter: blur(1px);
-  mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 12.5%, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 1) 37.5%, rgba(0, 0, 0, 0) 50%);
-}
-
-.gradual-blur > div:nth-of-type(2) {
-  z-index: 3;
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 1) 37.5%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 62.5%);
-}
-
-.gradual-blur > div:nth-of-type(3) {
-  z-index: 4;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 37.5%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 1) 62.5%, rgba(0, 0, 0, 0) 75%);
-}
-
-.gradual-blur > div:nth-of-type(4) {
-  z-index: 5;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 1) 62.5%, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 0) 87.5%);
-}
-
-.gradual-blur > div:nth-of-type(5) {
-  z-index: 6;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 62.5%, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 1) 87.5%, rgba(0, 0, 0, 0) 100%);
-}
-
-.gradual-blur > div:nth-of-type(6) {
-  z-index: 7;
-  backdrop-filter: blur(32px);
-  -webkit-backdrop-filter: blur(32px);
-  mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 1) 87.5%, rgba(0, 0, 0, 1) 100%);
-}
-
-.gradual-blur::after {
-  content: '';
-  z-index: 8;
-  backdrop-filter: blur(64px);
-  -webkit-backdrop-filter: blur(64px);
-  mask: linear-gradient(to bottom, rgba(0, 0, 0, 0) 87.5%, rgba(0, 0, 0, 1) 100%);
 }

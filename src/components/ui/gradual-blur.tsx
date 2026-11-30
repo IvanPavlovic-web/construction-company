@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 
 import './gradual-blur.css'
 
@@ -7,6 +7,25 @@ import './gradual-blur.css'
   se odsijeca tačno na dnu heroja, pa se blur "otkriva" tek kako sljedeća sekcija ulazi u ekran.
   Na samom kraju stranice nestaje, da footer ostane oštar.
 */
+/*
+  8 slojeva, svaki duplo jače zamućen od prethodnog (0.5px do 64px); maska svakom sloju daje
+  njegovu traku. Stilovi su inline namjerno: CSS minifikator je spajao backdrop-filter i
+  -webkit-backdrop-filter i ostavljao samo prefiksiranu verziju, koju Chrome i Firefox ne razumiju.
+*/
+const LAYERS = 8
+const STEP = 100 / LAYERS
+const layers: CSSProperties[] = Array.from({ length: LAYERS }, (_, i) => {
+  const blur = `blur(${0.5 * 2 ** i}px)`
+  const mask = `linear-gradient(to bottom, transparent ${i * STEP}%, #000 ${(i + 1) * STEP}%, #000 ${(i + 2) * STEP}%, transparent ${(i + 3) * STEP}%)`
+  return {
+    zIndex: i + 1,
+    backdropFilter: blur,
+    WebkitBackdropFilter: blur,
+    maskImage: mask,
+    WebkitMaskImage: mask,
+  }
+})
+
 export function GradualBlur({ afterId = 'top' }: { afterId?: string }) {
   const ref = useRef<HTMLDivElement>(null)
 
@@ -49,12 +68,9 @@ export function GradualBlur({ afterId = 'top' }: { afterId?: string }) {
 
   return (
     <div ref={ref} className="gradual-blur" aria-hidden="true">
-      <div />
-      <div />
-      <div />
-      <div />
-      <div />
-      <div />
+      {layers.map((style, i) => (
+        <div key={i} style={style} />
+      ))}
     </div>
   )
 }
